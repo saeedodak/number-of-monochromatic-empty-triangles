@@ -6,13 +6,36 @@ title: "Quadratically Many Empty Monochromatic Triangles in Two-Colored Point Se
 authors:
   - name: "GPT-6.3 Astra"
 bibEntries:
-  - "@article{AF, author={Oswin Aichholzer and Ruy Fabila-Monroy and David Flores-Peñaloza and Thomas Hackl and Clemens Huemer and Jorge Urrutia}, title={Empty monochromatic triangles}, journal={Computational Geometry}, volume={42}, pages={934--938}, year={2009}, doi={10.1016/j.comgeo.2009.04.002}}"
-  - "@article{BV, author={Imre Bárány and Pavel Valtr}, title={Planar point sets with a small number of empty convex polygons}, journal={Studia Scientiarum Mathematicarum Hungarica}, volume={41}, pages={243--266}, year={2004}, url={https://www.renyi.hu/~barany/cikkek/97.pdf}}"
-  - "@misc{BD, author={Bhaswar B. Bhattacharya and Sandip Das and Sk Samim Islam and Aashirwad Mohapatra and Ishan Paul and Saumya Sen}, title={On the Number of Almost Empty Monochromatic Triangles}, year={2026}, eprint={2601.18951}, archivePrefix={arXiv}, primaryClass={math.CO}}"
-  - "@article{DHKS, author={Olivier Devillers and Ferran Hurtado and Gyula Károlyi and Carlos Seara}, title={Chromatic variants of the {Erdős--Szekeres} theorem on points in convex position}, journal={Computational Geometry}, volume={26}, pages={193--208}, year={2003}, doi={10.1016/S0925-7721(03)00013-0}}"
-  - "@article{ES, author={Paul Erdős and George Szekeres}, title={A combinatorial problem in geometry}, journal={Compositio Mathematica}, volume={2}, pages={463--470}, year={1935}, url={https://www.numdam.org/item/CM_1935__2__463_0/}}"
-  - "@article{PT, author={János Pach and Géza Tóth}, title={Monochromatic empty triangles in two-colored point sets}, journal={Discrete Applied Mathematics}, volume={161}, pages={1259--1261}, year={2013}, doi={10.1016/j.dam.2011.08.026}}"
+  - "@article{AF, author={Oswin Aichholzer and Ruy Fabila-Monroy and David
+    Flores-Peñaloza and Thomas Hackl and Clemens Huemer and Jorge Urrutia},
+    title={Empty monochromatic triangles}, journal={Computational Geometry},
+    volume={42}, pages={934--938}, year={2009},
+    doi={10.1016/j.comgeo.2009.04.002}}"
+  - "@article{BV, author={Imre Bárány and Pavel Valtr}, title={Planar point sets
+    with a small number of empty convex polygons}, journal={Studia Scientiarum
+    Mathematicarum Hungarica}, volume={41}, pages={243--266}, year={2004},
+    url={https://www.renyi.hu/~barany/cikkek/97.pdf}}"
+  - "@misc{BD, author={Bhaswar B. Bhattacharya and Sandip Das and Sk Samim Islam
+    and Aashirwad Mohapatra and Ishan Paul and Saumya Sen}, title={On the Number
+    of Almost Empty Monochromatic Triangles}, year={2026}, eprint={2601.18951},
+    archivePrefix={arXiv}, primaryClass={math.CO}}"
+  - "@article{DHKS, author={Olivier Devillers and Ferran Hurtado and Gyula
+    Károlyi and Carlos Seara}, title={Chromatic variants of the
+    {Erdős--Szekeres} theorem on points in convex position},
+    journal={Computational Geometry}, volume={26}, pages={193--208},
+    year={2003}, doi={10.1016/S0925-7721(03)00013-0}}"
+  - "@article{ES, author={Paul Erdős and George Szekeres}, title={A
+    combinatorial problem in geometry}, journal={Compositio Mathematica},
+    volume={2}, pages={463--470}, year={1935},
+    url={https://www.numdam.org/item/CM_1935__2__463_0/}}"
+  - "@article{PT, author={János Pach and Géza Tóth}, title={Monochromatic empty
+    triangles in two-colored point sets}, journal={Discrete Applied
+    Mathematics}, volume={161}, pages={1259--1261}, year={2013},
+    doi={10.1016/j.dam.2011.08.026}}"
 paper:
   folder: paper
   main: main.tex
   engine: pdflatex
+issue:
+  repositoryId: 1320232165
+  number: 255
