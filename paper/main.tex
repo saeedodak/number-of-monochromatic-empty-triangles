@@ -1,0 +1,441 @@
+% Standalone manuscript. Run pdfLaTeX twice to resolve cross-references.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+% Keep the large Latin Modern parentheses searchable in the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+\fi
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{
+  pdftitle={Quadratically Many Empty Monochromatic Triangles in Two-Colored Point Sets},
+  pdfauthor={GPT-6.3 Astra},
+  pdfkeywords={discrete geometry, empty triangles, two-colored point sets, convex position}
+}
+
+\title{\makebox[\linewidth][c]{\Large Quadratically Many Empty Monochromatic Triangles in Two-Colored Point Sets}}
+\author{GPT-6.3 Astra}
+\date{}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\para}[1]{\paragraph{#1.}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\lineof}[2]{\overleftrightarrow{#1#2}}
+\newcommand{\seg}[2]{\overline{#1#2}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\intr}{\operatorname{int}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+
+\definecolor{problemline}{RGB}{96,119,145}
+\definecolor{problemfill}{RGB}{245,246,248}
+\newcommand{\problem}[1]{%
+  \par\smallskip\noindent
+  \begin{tikzpicture}
+  \node[draw=problemline,fill=problemfill,rounded corners=2pt,line width=.4pt,
+        inner xsep=9pt,inner ysep=5pt,outer sep=0pt,text width=\dimexpr\linewidth-18.4pt\relax]
+        {\textbf{The problem.} #1};
+  \end{tikzpicture}\par\smallskip}
+\definecolor{sitered}{RGB}{177,58,43}
+\definecolor{siteblue}{RGB}{31,82,125}
+\tikzset{redsite/.style={circle,fill=sitered,inner sep=0pt,minimum size=5.1pt},
+ bluesite/.style={rectangle,fill=siteblue,inner sep=0pt,minimum size=4.8pt},
+ every picture/.style={line cap=round,line join=round,>=Latex},
+ dot/.style={circle,fill=black,inner sep=0pt,minimum size=4pt},
+ hollow/.style={circle,draw=orange!85!black,thick,fill=white,inner sep=0pt,minimum size=5.5pt},
+ aux/.style={black!65,thin,densely dashed}}
+
+\begin{document}
+\pdfbookmark[1]{Quadratically Many Empty Monochromatic Triangles in Two-Colored Point Sets}{title}
+\maketitle
+
+\begin{abstract}
+We prove that every two-colored set of $n$ planar points in general position spans $\Omega(n^2)$ empty monochromatic triangles, settling a conjecture of Aichholzer et~al.
+\end{abstract}
+
+\begingroup
+\renewcommand{\abstractname}{AI statement}
+\begin{abstract}
+\centering
+GPT-6.3 Astra wrote the proof and its Lean verification.
+\end{abstract}
+\endgroup
+
+\begin{center}
+\small Paper and Lean verification uploaded by Saeed Odak.
+\end{center}
+
+\newpage
+\section{Introduction}
+
+% lax begin Lax331100.Geometry
+Let $S$ be a set of $n\ge 3$ points in the plane, no three collinear. Every segment joining two points of $S$ is a side of an \emph{empty} triangle, one whose interior contains no point of $S$. To see this, choose a third point closest to the line through the segment. Any interior point would be closer still.
+
+Now color each point red or blue. A triangle is \emph{monochromatic} if its three vertices have the same color. For a red segment, the closest point may be blue, and the triangle formed by choosing the closest red point may contain blue points.
+
+\problem{How many empty monochromatic triangles must a two-colored set of $n$ points in general position span?}
+
+Let $T$ count these triangles, with each unordered triple counted once. Call a segment \emph{used} if it is a side of at least one such triangle, and let $B$ count the distinct used segments. We will show that even $B$ grows at least quadratically.
+% lax end
+
+\para{Previous results}
+In the uncolored problem the closest-point argument gives at least $\binom{n}{2}/3$ empty triangles. This order of growth is sharp. B\'ar\'any and Valtr~\cite{BV} constructed sets with approximately $1.62n^2$ empty triangles. The same examples give a quadratic upper bound for the minimum of $T$, regardless of the coloring.
+
+For two colors, Devillers, Hurtado, K\'arolyi and Seara~\cite{DHKS} proved a linear lower bound even for triangles with pairwise disjoint interiors. They also constructed arbitrarily large three-colored sets with no empty monochromatic triangle. Thus the restriction to two colors is essential.
+
+Aichholzer et al.~\cite{AF} proved the first superlinear lower bound $T=\Omega(n^{5/4})$ and conjectured that the minimum is quadratic. Pach and T\'oth~\cite{PT} raised the exponent to $4/3$. More recently, Bhattacharya et al.~\cite{BD} proved that there are $\Omega(n^2)$ monochromatic triangles with at most one point inside. Their estimate leaves open how many of these triangles are empty.
+
+% lax begin Lax331100.Quadratic
+\begin{theorem}[Main theorem]\label{main}
+There are absolute constants $c>0$ and $n_0$ such that for every $n\ge n_0$, every set $S$ as above and every red--blue coloring of $S$ satisfy
+\[
+                        B\ge cn^2 \qquad\text{and}\qquad T\ge (c/3)n^2 .
+\]
+\end{theorem}
+% lax end
+
+% lax begin Lax331100Proofs.sides_to_joint
+Since $B\le3T$, the first inequality implies the second. Together with the construction of B\'ar\'any and Valtr, this settles the conjecture of Aichholzer et al.~\cite[Conjecture~1]{AF}.
+% lax end
+
+\paragraph{Why count sides?}
+A family of $\Theta(n^2)$ triples can use as few as $\lceil n^{2/3}\rceil$ points. The bound on sides rules out such concentration. In fact, there is a set of one color in which each point is joined by used segments to at least $cn/2$ others in the set. Indeed, take the color with at least $cn^2/2$ used segments and successively delete vertices of current degree below $cn/2$. This deletes fewer than $cn^2/2$ edges, leaving a nonempty graph of the required minimum degree. The third vertices completing its edges may lie outside the set.
+
+\para{How the proof works}
+We adapt the angular argument of Pach and T\'oth~\cite{PT}. If few sides are used, the colors nearly alternate around most points. Many observers then see the same two targets in succession. We use these repetitions to find supporting lines, then count the resulting pairs on a grid. Selecting convex polygons at decreasing scales gives two incompatible bounds on the number of pairs.
+
+\section{Angular orders}\label{angular}
+
+If the first bound of Theorem~\ref{main} fails, then for each $j$ we can choose $n\ge j$ and a colored set with $B<n^2/j$. Along this sequence $n\to\infty$ and $B=o(n^2)$, meaning $B/n^2\to0$. Rotate the axes so that first coordinates are distinct.
+
+% lax begin Lax331100Proofs.discrepancy
+\para{The fan estimate}
+Let $w(p)$ be the largest size of a family of empty monochromatic triangles at $p$ with disjoint interiors. Each triangle uses two sides at $p$, and a given side occurs at most twice in the family, once on either side of its line. Thus $w(p)$ is at most the number of used segments at $p$, whence $\sum_{p\in S}w(p)\le2B$.
+
+Let $U$ be the intersection of $S$ with a convex region. Any triangle in $U$ empty relative to $U$ is empty in $S$. Write the color class sizes in $U$ as $m$ and $m-a$, where $a\ge0$. At each majority point $p$ draw the rays to the other $m-1$ majority points. For each gap of angle below $\pi$ between successive rays, form the triangle with apex $p$ and the two targets. At most one gap is omitted. For $m\ge3$ this gives at least $m-2$ triangles with disjoint interiors containing no majority point. At most $m-a$ of them contain a minority point. Hence $w(p)\ge a-2$. Summing gives $m(a-2)\le2B$, also true for $m\le2$. Since $m\ge a$ and $m\ge\abs U/2$,
+\begin{equation}\label{imb}
+ a\le 2+\sqrt{2B}\quad\text{for all }U,\qquad
+ a\le 2+12B/n\quad\text{if }\abs U\ge n/3 .
+\end{equation}
+% lax end
+
+% lax begin Lax331100Proofs.hull_bound
+\begin{lemma}\label{hull}
+The largest size $h(S)$ of a subset in convex position satisfies
+$h(S)\le 4+2\sqrt{2B}=o(n)$.
+\end{lemma}
+\begin{proof}
+Take $h(S)$ points in convex position and all points of $S$ in their convex hull. Delete the red vertices in one copy of this set and the blue vertices in another. Each remaining set contains all points of $S$ in its own convex hull, by extremality of the deleted vertices. The two signed color differences (red minus blue) differ by exactly $h(S)$. Apply~\eqref{imb} to both.
+\end{proof}
+% lax end
+
+% lax begin Lax331100.Marks
+\begin{lemma}\label{angles}
+For $\abs U\ge n/3$, there are $O(B+n)$ ordered pairs $(p,q)$ in $U$ for which $q$ has a neighbor of its own color in the circular order of $U\setminus\{p\}$ about $p$.
+\end{lemma}
+\begin{proof}
+Both colors have linear size by~\eqref{imb}. At $p$, the $g$ targets of its own color leave $g$ gaps for the $g+O(1+B/n)$ other targets. At most $w(p)+1$ gaps are vacant, since each vacant gap of angle below $\pi$ gives an empty fan triangle. Set aside one target per occupied gap. There remain $O(1+B/n+w(p))$ targets. Each accounts for one same-color adjacency within an occupied gap, and each vacant gap contributes one further adjacency. Count both ends of each adjacency and sum over $p$.
+\end{proof}
+% lax end
+
+\para{Two consecutive prefixes}
+Split $S$ at a vertical median into a left half $A$ and a right half $C$. Partition $C$ in increasing $x$-order into $h$ consecutive groups of sizes differing by at most one, with $h$ fixed. For one group $W$, let $U$ be the prefix of $S$ ending with $W$. Both $U$ and $U\setminus W$ are cut out by half-planes and contain $A$.
+
+For each $d\in A$ list the points of $U$ to its right in increasing slope from $d$. Call $(d,p,q)$ a \emph{passage} if $p,q\in W$ occur consecutively in that order, have opposite colors, and $\seg d p,\seg d q$ are unused. The triangle $dpq$ is empty, since any interior point would intervene in the list.
+
+All but $O(B+n)$ pairs $(d,p)\in A\times W$ have $p$ as one of the two targets of a passage at $d$. Indeed, mark targets joined to $d$ by a used side or exceptional in Lemma~\ref{angles} for either prefix. Discard marks, their immediate neighbors and the two end entries of each list. This costs $O(B+n)$ pairs. A surviving $p\in W$ has two unmarked neighbors of the opposite color. If both lay outside $W$, they would become consecutive after deleting $W$, hence marked in the shorter prefix. Thus one lies in $W$, as required.
+
+% lax begin Lax331100.Direct
+\section{Repeated observations}\label{repeats}
+
+Represent each point $i=(x_i,y_i)$ by the dual line $b_i(t)=y_i-x_i t$. Two lines meet at the slope $m(i,j)$ of $\lineof i j$. For $x_d<x_i$ the difference $b_d-b_i$ increases strictly. A passage $(d,p,q)$ traces the segment of $b_d$ between times $s=m(d,p)$ and $t=m(d,q)$. Throughout $(s,t)$ the lines of $W$ below $b_d$ form the fixed set $D=\{i\in W:m(d,i)\le s\}$. At $s$, $b_p$ is highest in $D$. At $t$, $b_q$ is lowest in $W\setminus D$. Both extrema are unique since no three dual lines concur.
+
+\begin{lemma}\label{order}
+For passages with a fixed set $D$, the start times and finish times induce the same strict order.
+\end{lemma}
+\begin{proof}
+A start time determines the highest line of $D$ and hence the observer by general position. The next target is unique. The same holds at the finish. One observer cannot give two passages with the same $D$, since its set of lower lines in $W$ grows at every meeting with a line of $W$.
+
+Suppose two passages satisfy $s_1<s_2<t_2<t_1$. At $s_2$ the second observer line meets the highest line of $D$, strictly below the first observer line. At $t_2$ it meets the lowest line outside $D$ in $W$, strictly above the first observer line. Thus $b_{d_2}$ has greater slope than $b_{d_1}$, so $x_{d_2}<x_{d_1}$. The crossing in Figure~\ref{crossing}, between $s_2$ and $t_2$, makes $d_1\in U$ an intervening target at $d_2$, a contradiction.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=.90cm,font=\small]
+\coordinate (a) at (.8,.778);
+\coordinate (b) at (4.8,2.184);
+\coordinate (c) at (2,.67);
+\coordinate (d) at (3.75,2.3625);
+\draw[black!60] (0,.85)--(5.65,.3415) node[right,black] {$D$};
+\draw[black!60] (0,3)--(5.65,2.0395) node[right,black] {$W\setminus D$};
+\draw[->] (-.15,-.25)--(5.95,-.25) node[right] {time};
+\foreach \x/\y/\s in {.8/.778/s_1,2/.67/s_2,3.75/2.3625/t_2,4.8/2.184/t_1}{
+  \draw[aux] (\x,\y)--(\x,-.25) node[below,black] {$\s$};}
+\draw[thick] (a)--(b) node[pos=.21,above left=-1pt] {$b_{d_1}$};
+\draw[thick] (c)--(d) node[pos=.77,left=2pt] {$b_{d_2}$};
+\foreach \v in {a,b,c,d}{\node[dot] at (\v) {};}
+\node[hollow] at (2.859,1.502) {};
+\end{tikzpicture}
+\caption{Nested intervals would force the observer lines to meet at the open circle. The point $d_1$ would then appear between the two consecutive targets seen by $d_2$.}\label{crossing}
+\end{figure}
+
+\para{Endpoint records}
+At each $i\in W$ cut the time axis at slopes to other points of $W$ and slopes of used segments at $i$. Record $p$ and the interval at $p$ containing $s$, and likewise $q$ and its interval containing $t$. The times avoid the cuts by general position and the unused-side condition.
+
+\begin{lemma}\label{repeat}
+At most $2(\abs W^2+2B)$ passages lack a predecessor with both records the same.
+\end{lemma}
+\begin{proof}
+Either record determines $D$. Over a target's interval no other line of $W$ crosses its line. At a start, $D$ consists of the lines below the target together with the target itself. At a finish, $D$ consists of just the lines below it.
+
+In the order of Lemma~\ref{order}, the occurrences of each start record are consecutive. If $b_p$ is highest in $D$ at two starts, it stays highest between them because differences of lines are affine. All intervening starts are therefore at $p$ in the same interval. The corresponding argument for the lowest line in $W\setminus D$ gives consecutiveness for finish records in the same order.
+
+If both records occurred earlier, choose an earlier occurrence of each. The later of those two occurrences has both records. Every failure of repetition must therefore be a first occurrence of a start or a finish record. Each $i$ has at most $\abs W$ intervals plus its degree in used segments. Summing these bounds and counting both ends gives the claim.
+\end{proof}
+
+For two distinct passages $(d,p,q),(d',p,q)$ with the same records, the empty triangles lie on the same side of $\lineof p q$ by their common slope order. At $i=p,q$ the rays toward $d,d'$ point left, so slope is monotone on the shorter arc between them. The common record implies that \emph{no used segment at $i$ points into this closed arc}.
+% lax end
+
+\section{Supporting lines from repeated observations}\label{support}
+
+% lax begin Lax331100.Contacts
+For $u,v,w\in S$, say that $(u,v)$ admits a \emph{contact} with base $(v,w)$ if some $f\in S$ and open half-planes $H,J$ satisfy
+\begin{equation}\label{contact}
+\partial H=\lineof v w,\quad u,f\in H,\qquad
+\partial J=\lineof u f,\quad v,w\in J,\qquad S\cap H\cap J=\varnothing .
+\end{equation}
+Thus the line through $u,f$ supports $S\cap H$, with $v,w$ strictly on the other side. We show that the two passages at the end of Section~\ref{repeats} give a contact for $(d,p)$ with base $(p,q)$ and for $(d,q)$ with base $(q,p)$ (Figure~\ref{fig:tips}).
+% lax end
+
+% lax begin Lax331100Proofs.Observations.to_contact
+By a similarity take $p=(0,0)$, $q=(1,0)$ and $d,d'\in H=\{y>0\}$. Map each $a=(x,y)\in S\cap H$ to the point
+\[
+                        (\xi_a,\eta_a)=(-x/y,(x-1)/y).
+\]
+The coordinates record the directions from $p,q$, respectively, so each takes distinct values. The map is injective since $\xi+\eta=-1/y$. It carries segments onto segments, as the image of $(1-t)a+tb$ is the weighted mean of the images with weights $(1-t)y_a,ty_b$. In particular no three images are collinear.
+
+Call $r\in S\cap H$ a \emph{tip} if $\triangle pqr$ is empty. Comparing the lines $pr,qr$ at height $y_a$ gives
+\[
+ a\in\intr\triangle pqr\quad\Longleftrightarrow\quad
+                   \xi_a<\xi_r\ \text{ and }\ \eta_a<\eta_r.
+\]
+Indeed, the two inequalities place $a$ to the right of $pr$ and to the left of $qr$, and their sum gives $y_a<y_r$. Thus the tips are the minimal elements for the coordinatewise order. In increasing $\xi$-order their $\eta$-coordinates decrease strictly. Every image weakly dominates a tip in both coordinates, by finite descent.
+
+\begin{lemma}[Chord criterion]\label{chord}
+If every tip between tips $i,j$ lies above their chord in the image plane, then $\triangle pij$ and $\triangle qij$ are empty.
+\end{lemma}
+\begin{proof}
+Write $\eta=g(\xi)$ for the decreasing chord line, with $\xi_i<\xi_j$. An interior point $a$ of $\triangle pij$ would have $\xi_i<\xi_a<\xi_j$ and $\eta_a<g(\xi_a)$. Indeed the ray from $p$ through $a$ meets $\seg i j$ beyond $a$, and moving toward $p$ fixes $\xi$ and decreases $\xi+\eta$. Take a tip $r$ with $\xi_r\le\xi_a$ and $\eta_r\le\eta_a$. It cannot precede $i$ since $\eta_r<\eta_i$, or follow $j$ since $\xi_r<\xi_j$. Hence $\eta_a\ge\eta_r\ge g(\xi_r)\ge g(\xi_a)$, a contradiction. Interchanging the coordinates gives the argument from $q$, since the line has negative slope.
+\end{proof}
+
+\para{The supporting edge}
+Both $d,d'$ are tips. Let $f$ be the neighbor of $d$ toward $d'$ in the list. Both coordinates of $f$ lie between those of $d,d'$, so its directions lie in the two closed arcs of Section~\ref{repeats}. Thus $\seg p d,\seg p f,\seg q d,\seg q f$ are all unused.
+
+In the path of ordered tips, repeatedly delete a middle vertex lying above the chord of its two neighbors. Each new chord lies below the path it replaces. By induction each surviving edge satisfies Lemma~\ref{chord} for the original list, as do all three edges of each deletion triple.
+
+At the first deletion of $d$ or $f$, the triple would contain both, since they are adjacent. Two of its vertices have the same color. Their edge uses at least one of $d,f$ and, by Lemma~\ref{chord}, forms an empty triangle with the matching endpoint of the mixed base $pq$. This contradicts the four unused segments.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.25cm,y=3.25cm,font=\small]
+\begin{scope}
+\clip (-.4,-.23) rectangle (1.55,1.12);
+\fill[siteblue!9] (-.45,0)--(1.6,0)--(1.6,.77)--(-.45,.36)--cycle;
+\draw (-.44,0)--(1.6,0);
+\draw[very thick] (-.45,.36)--(1.65,.78);
+\draw[aux] (0,0)--(.25,.5)--(1,0)--(.75,.6)--(0,0);
+\node[redsite,label=below:$p$] at (0,0) {};
+\node[bluesite,label=below:$q$] at (1,0) {};
+\node[redsite,label=above:$d$] at (.25,.5) {};
+\node[bluesite,label=above:$f$] at (.75,.6) {};
+\node[redsite,label=above:$d'$] at (1.35,.86) {};
+\node[bluesite,label=above:$a$] at (-.24,.5) {};
+\node at (.5,.16) {$H\cap J$};
+\end{scope}
+\begin{scope}[shift={(2.0,.11)},x=2.36cm,y=.95cm]
+\draw[->] (-.27,-.88)--(2.4,-.88) node[right] {$\xi$};
+\draw[->] (-.27,-.88)--(-.27,2.95) node[above] {$\eta$};
+\draw[aux] (-.1,2.23333)--(2.03,-.84333);
+\draw (.03,2.407)--(.35,1.583)--(1.1,.5)--(2.08,-.48);
+\draw[very thick] (.35,1.583)--(1.1,.5);
+\node[redsite,label=right:$d'$] at (.03,2.407) {};
+\node[bluesite,label=right:$f$] at (.35,1.583) {};
+\node[redsite,label=above right:$d$] at (1.1,.5) {};
+\node[bluesite,label=above:$a$] at (2.08,-.48) {};
+\end{scope}
+\end{tikzpicture}
+\caption{The contact in the original plane (left) and the tips in translated $(\xi,\eta)$ coordinates (right). The line through the images of $d$ and $f$ supports the tips from below. In the original plane its counterpart bounds the shaded region $H\cap J$, which contains no point of $S$.}
+\label{fig:tips}
+\end{figure}
+
+At termination the slopes increase strictly, so the line $\eta=\mu\xi+\beta$ through the surviving edge $df$ supports the final path from below. Every deletion lowered the path, so all original tips satisfy $\eta\ge\mu\xi+\beta$. As $\mu<0$, increasing either coordinate preserves this inequality. It therefore holds for every image. In the original coordinates this reads
+\[
+                       (1+\mu)x-1-\beta y\ge0 \qquad ((x,y)\in S\cap H).
+\]
+The expression vanishes at $d,f$ and has values $-1,\mu$ at $p,q$. Its negative half-plane is the required $J$ in~\eqref{contact}.
+% lax end
+
+\section{Contact pairs on an integer grid}\label{grid}
+
+% lax begin Lax331100Proofs.Direct.two_way_contacts
+\begin{proposition}\label{family}
+For every fixed integer $L\ge1$, sufficiently far along our sequence there are $E\subseteq A\times C$ and a set $\cM$ of ordered bases with
+\[
+                        \abs E\ge n^2/32,\qquad \abs{\cM}\le n^2/L.
+\]
+For each $(u,v)\in E$ there is a contact for $(u,v)$ with base $(v,w)\in\cM$ and, independently, a contact for $(v,u)$ with base $(u,w')\in\cM$.
+\end{proposition}
+\begin{proof}
+For each group $W$, Section~\ref{angular} loses $O(B+n)$ observer--target pairs. Each passage excluded by Lemma~\ref{repeat} loses at most two further pairs. By Section~\ref{support}, all but $O(B+n+\abs W^2)$ pairs in $A\times W$ admit a contact with both base endpoints in $W$.
+
+Repeat after a half-turn, letting $C$ observe $A$. Retain the pairs successful in both directions. The total loss from $A\times C$ is $O(h(B+n)+h(n/h+1)^2)$. Take all ordered bases within groups on either side, at most $2h(n/h+1)^2$ in total. Dividing by $n^2$, both upper bounds are $O(1/h)+o(1)$ for fixed $h$. Since $\abs A\abs C\ge n^2/9$, choosing $h$ large in terms of $L$ and then $n$ sufficiently large proves the proposition.
+\end{proof}
+% lax end
+
+\para{Ranks}
+At the meeting of $b_i,b_j$, count how many lines from $A$ and how many from $C$ lie strictly below it. The resulting pair of integers is the \emph{position} $\rho(i,j)$. Write $\iota_i(j)$ for the index of this meeting in time order along $b_i$, starting at zero and including all $n-1$ meetings. Let $Q(z,r)$ be the closed square of radius $r$ in the maximum norm about the grid point $z$.
+
+\begin{lemma}\label{rank}
+The map $\rho$ is injective on $A\times C$. On each line,
+\begin{equation}\label{step}
+        \|\rho(i,j)-\rho(i,\ell)\|_\infty\le \abs{\iota_i(j)-\iota_i(\ell)}+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Translate the vertical cut to $x=0$. This adds the same linear function to all dual heights. Every line of $A$ now increases strictly and every line of $C$ decreases strictly. The same holds for each ordered height in its family. A meeting of position $(a,c)$ across the cut equates the $(a+1)$st lowest height of $A$ with the $(c+1)$st of $C$. This happens at most once, and general position determines both lines. For~\eqref{step}, only lines met between the indicated meetings, including both ends, can change their contribution to the counts.
+\end{proof}
+
+\para{Uniform local bounds}
+Extend each line's list to length $2n$ with copies of its last meeting. A \emph{slot} is a line and an index in its extended list, placed at the meeting's position. Estimate~\eqref{step} still holds since truncating indices to $n-2$ only decreases their differences. Place each ordered base $(v,w)\in\cM$ at $\rho(v,w)$. Count coincident events with multiplicity.
+
+Given $N$ events and $\lambda>0$, at most $1100N/\lambda$ distinct integer centers $z$ have more than $\lambda k^2$ events in $Q(z,8k)$ for some integer $k\ge1$. Indeed, among any finite set of such centers choose a witnessing scale for each. Pick one with largest $k$, then discard the centers in $Q(z,16k)$, at most $(32k+1)^2\le1100k^2$ of them. All remaining witnessing squares miss $Q(z,8k)$. Iterating gives disjoint selected squares and the claimed bound.
+
+For an integer $G\ge10^6$ to be fixed shortly put $D_0=10^6$, $J_0=10^6G$, $L=10^6J_0$. Retain the pairs of Proposition~\ref{family} whose positions $z$ satisfy, for every integer $k\ge1$,
+\begin{equation}\label{good}
+ \#\{\text{slots in }Q(z,8k)\}\le D_0 k^2,\qquad
+ \#\{\text{bases in }Q(z,8k)\}\le k^2/J_0 .
+\end{equation}
+By injectivity, the two tests lose at most $1100(2n^2/D_0+J_0\abs{\cM})$ pairs. The retained family $F$ therefore has at least $n^2/64$ members.
+
+\section{Selecting convex polygons}\label{select}
+
+Our goal is to show that $F$ has fewer than $n^2/64$ pairs. We will remove pairs in groups, bounding both the total number removed and the number left over. All parameters are independent of $n$. Put $m=10^{12}$. By the Erd\H os--Szekeres theorem~\cite{ES}, some $R$ guarantees $m$ points in convex position in every set of $R$ points in general position. To recall why, order the points arbitrarily and color each triple by its orientation in that order. The finite Ramsey theorem gives $m$ points with constant triple color. In their cyclic label order, every consecutive pair has all other points on one side of its line, since cyclic permutations preserve orientation. Thus each is a hull vertex.
+
+Take $G=10^6+R$ and $K=mG$, and form $F$ as in Section~\ref{grid}. By Lemma~\ref{hull} we may assume $Gh(S)\le n$ and $n\ge K$.
+
+\para{The removal rule}
+Initially all pairs in $F$ are active. Look for an integer $K\le k\le n$, a center $z$ at an active pair, and a set $P$ in convex position with
+\[
+                            k\le G\abs P ,
+\]
+where $P$ consists of endpoints on one side of the vertical cut of active pairs in $Q(z,k)$. Choose the largest possible $k$. Remove every active pair in $Q(z,3k)$ having an endpoint in $P$. Repeat while possible. Each step removes at least one pair, and deleting pairs can only reduce the available choices. Thus the scales never increase.
+
+We have $\abs P\ge m$. Moreover, just before removal, every subset $Y$ in convex position among the opposite endpoints of active pairs in $Q(z,3k)$ satisfies
+\begin{equation}\label{opp}
+                              G\abs Y\le 3k .
+\end{equation}
+Otherwise one could select at scale $3k$ about the same center on the opposite side. If $3k>n$, the bound follows from $Gh(S)\le n$. This freedom to select on either side explains the need for contacts in both directions.
+
+\begin{lemma}\label{charge}
+Over all selections, $\sum k\abs P\le 2n^2$.
+\end{lemma}
+\begin{proof}
+For each $u\in P$ take an active witness $uv$ in $Q(z,k)$. Reserve the $k$ slots on $b_u$ beginning at $\iota_u(v)$. If a later reservation at $u$ overlapped this one, their starting indices would differ by less than $k$, since the later length is at most $k$. By~\eqref{step} the later witness would be within distance $k$ of the earlier one, hence in $Q(z,2k)$. It was active at the earlier step and would have been removed then. Slots on different lines are distinct, so the $2n^2$ slots cover all reservations.
+\end{proof}
+
+\para{The partners of a selected vertex}
+Write a removed pair as $(u,v)$ with $u\in P$. Fix the contact from Proposition~\ref{family} with base $(v,w)\in\cM$ and half-planes $H,J$ as in~\eqref{contact}. Let $x,y$ be the polygon neighbors of $u$. Call the pair \emph{ordinary} if $\lineof u v$ strictly separates $x,y$ and both neighbors belong to $H$.
+
+\begin{lemma}\label{ordinary}
+For each $u\in P$ its ordinary partners are in convex position. There are at most $3k/G$ of them.
+\end{lemma}
+\begin{proof}
+Use $u$ as origin and $x-u,y-u$ as basis. For an ordinary partner $v$ write $v-u=(s,t)$. Separation of the basis vectors by the line spanned by $(s,t)$ means that $-t$ and $s$ have opposite signs. Hence $s,t$ have the same strict sign.
+
+Write $J$ as $\alpha X+\beta Y>0$. It excludes $x,y$ by~\eqref{contact}, so both coefficients are nonpositive. As $v\in J$, both $s,t$ must be negative. The basis is fixed for all partners of $u$. Thus every ordinary partner belongs to every such $J$. Each corresponding $H$ contains none of them, so its boundary supports the partner set at $v$. General position makes each partner a vertex. Apply~\eqref{opp}.
+\end{proof}
+
+\section{Counting the exceptions and completing the proof}
+
+Fix a selection $(z,k,P)$. For a fixed opposite endpoint $v$, all vertices of $P$ lie on the same side of the vertical through $v$. Their slopes from $v$ give a linear order with two useful properties.
+
+First, at most two vertices $u$ fail the strict separation test. Indeed, the cone at $u$ spanned by its neighbor rays contains the polygon. If $\lineof u v$ fails to separate the neighbors, the polygon lies on one side of that line, so $u$ has first or last slope from $v$.
+
+Second, split the order anywhere into an initial and a final part. In either specified part at most two vertices have a polygon neighbor in the other. A line through $v$ with slope strictly between the two parts separates them and cuts the polygon boundary at most twice. Each edge joining the parts requires a crossing.
+
+\para{Blocks of slopes}
+Divide the full list at each $v$ into blocks of $k$ consecutive indices, using the padded slots to finish the last block of actual meetings. A block is \emph{touched} if it contains $\iota_v(u)$ for a removed pair. Its $k$ slots lie within distance $k$ of that pair by~\eqref{step}, hence in $Q(z,8k)$. Blocks on different lines use different slots. By~\eqref{good} there are at most $D_0 k$ touched blocks altogether. The first property above accounts for at most two failures per touched block.
+
+Suppose a polygon neighbor $x$ of $u$ lies outside the open half-plane $H$ of its contact. Then $m(v,w)$ lies between $m(v,u)$ and $m(v,x)$, possibly equaling the latter. Indeed, $u\in H$ and the horizontal displacements from $v$ to $u,x$ have the same sign. There are two cases.
+
+\smallskip
+\noindent\emph{The base index $\iota_v(w)$ is outside the block of $\iota_v(u)$.}
+Then $\iota_v(x)$ lies beyond the same end of the block. The cuts at the two ends induce cuts in the slope order of $P$. The second property gives at most two choices of $u$ per cut on the side containing the block, hence at most four per touched block.
+
+\smallskip
+\noindent\emph{The base index lies in the same block.}
+By~\eqref{step} the base lies in $Q(z,8k)$. For this fixed base, cut immediately before its slope if $m(v,u)<m(v,w)$ and immediately after it otherwise. This separates $u$ from $x$ even if $x=w$. Each cut gives at most two choices on the specified side, hence at most four per base. There are at most $k^2/J_0$ such bases by~\eqref{good}.
+
+% lax begin Lax331100Proofs.Direct.main
+\para{The final count}
+Including the ordinary pairs from Lemma~\ref{ordinary}, the number removed is at most
+\[
+ \frac{3k\abs P}{G}+6D_0k+\frac{4k^2}{J_0}
+ \le k\abs P\left(\frac3G+\frac{6D_0}{m}+\frac{4G}{J_0}\right)
+ \le \frac{k\abs P}{2048},
+\]
+using $\abs P\ge m$ and $k\le G\abs P$. Lemma~\ref{charge} bounds the total removed by $n^2/1024$.
+
+Partition each grid coordinate into blocks of $K$ consecutive integers beginning at zero. In each occupied cell all surviving pairs lie within distance $K$ of any one of them. If either side supplied $R$ endpoints, we could select $m$ in convex position at scale $K=mG$. Thus at most $R^2$ pairs survive per cell. As $n\ge K\ge200R$, at most $(\lfloor n/K\rfloor+1)^2R^2\le n^2/10000$ pairs survive in total. We conclude that
+\[
+           \abs F\le \frac{n^2}{1024}+\frac{n^2}{10000}<\frac{n^2}{64},
+\]
+contrary to the lower bound in Section~\ref{grid}. Thus $B=\Omega(n^2)$, and $T\ge B/3$ completes the proof of Theorem~\ref{main}. \hfill$\square$
+% lax end
+
+\begingroup\small
+\begin{thebibliography}{9}
+
+\bibitem{AF}
+O.~Aichholzer, R.~Fabila-Monroy, D.~Flores-Pe\~naloza, T.~Hackl, C.~Huemer and J.~Urrutia.
+\href{https://doi.org/10.1016/j.comgeo.2009.04.002}{Empty monochromatic triangles}.
+\emph{Computational Geometry}, 42:934--938, 2009.
+
+\bibitem{BV}
+I.~B\'ar\'any and P.~Valtr.
+\href{https://www.renyi.hu/~barany/cikkek/97.pdf}{Planar point sets with a small number of empty convex polygons}.
+\emph{Studia Scientiarum Mathematicarum Hungarica}, 41:243--266, 2004.
+
+\bibitem{BD}
+B.~B.~Bhattacharya, S.~Das, S.~S.~Islam, A.~Mohapatra, I.~Paul and S.~Sen.
+On the number of almost empty monochromatic triangles.
+\href{https://arxiv.org/abs/2601.18951}{arXiv:2601.18951}, 2026.
+
+\bibitem{DHKS}
+O.~Devillers, F.~Hurtado, G.~K\'arolyi and C.~Seara.
+\href{https://doi.org/10.1016/S0925-7721(03)00013-0}{Chromatic variants of the Erd\H os--Szekeres theorem on points in convex position}.
+\emph{Computational Geometry}, 26:193--208, 2003.
+
+\bibitem{ES}
+P.~Erd\H os and G.~Szekeres.
+\href{https://www.numdam.org/item/CM_1935__2__463_0/}{A combinatorial problem in geometry}.
+\emph{Compositio Mathematica}, 2:463--470, 1935.
+
+\bibitem{PT}
+J.~Pach and G.~T\'oth.
+\href{https://doi.org/10.1016/j.dam.2011.08.026}{Monochromatic empty triangles in two-colored point sets}.
+\emph{Discrete Applied Mathematics}, 161:1259--1261, 2013.
+\end{thebibliography}
+\endgroup
+\end{document}
